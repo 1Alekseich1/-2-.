@@ -1,0 +1,10 @@
+BEGIN;
+DROP INDEX ix_book_return;
+DROP INDEX ix_author_year;
+EXPLAIN ANALYZE SELECT * FROM loans WHERE book_id=9 AND returned IS NULL;
+EXPLAIN ANALYZE SELECT * FROM books WHERE author_id=2 ORDER BY year;
+CREATE INDEX ix_book_return ON loans(book_id,returned);
+CREATE INDEX ix_author_year ON books(author_id,year);
+EXPLAIN ANALYZE SELECT * FROM loans WHERE book_id=9 AND returned IS NULL;
+EXPLAIN ANALYZE SELECT * FROM books WHERE author_id=2 ORDER BY year;
+ROLLBACK;
