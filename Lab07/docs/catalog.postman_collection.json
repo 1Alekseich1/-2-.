@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "BookNest",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "POST {{base}}/api/v1/authors",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/v1/authors",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Жюль Верн\"}"
+        }
+      }
+    },
+    {
+      "name": "GET {{base}}/api/v1/authors",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/v1/authors"
+      }
+    },
+    {
+      "name": "GET {{base}}/api/v1/authors/{{id}}",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/v1/authors/{{id}}"
+      }
+    },
+    {
+      "name": "PATCH {{base}}/api/v1/authors/{{id}}",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/api/v1/authors/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Жюль Габриэль Верн\"}"
+        }
+      }
+    },
+    {
+      "name": "DELETE {{base}}/api/v1/authors/{{id}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/api/v1/authors/{{id}}"
+      }
+    },
+    {
+      "name": "POST {{base}}/api/v1/books",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/v1/books",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Солярис\",\"author\":\"Станислав Лем\",\"genre\":\"Фантастика\",\"year\":1961,\"edition_year\":2020,\"isbn\":\"9780000000123\",\"copies\":2,\"rating\":4.7}"
+        }
+      }
+    },
+    {
+      "name": "GET {{base}}/api/v1/books",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/v1/books"
+      }
+    },
+    {
+      "name": "GET {{base}}/api/v1/books/{{id}}",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/v1/books/{{id}}"
+      }
+    },
+    {
+      "name": "PATCH {{base}}/api/v1/books/{{id}}",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/api/v1/books/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"copies\":3}"
+        }
+      }
+    },
+    {
+      "name": "DELETE {{base}}/api/v1/books/{{id}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/api/v1/books/{{id}}"
+      }
+    }
+  ]
+}

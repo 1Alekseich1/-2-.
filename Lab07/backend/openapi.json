@@ -1,0 +1,961 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BookNest",
+    "version": "1.0",
+    "description": "Статическая схема по исходному коду ЛР 7. Для экспорта работающего приложения см. docs/api-design.md."
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/authors": {
+      "get": {
+        "summary": "Список · authors",
+        "operationId": "list_authors",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Authors"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено"
+          },
+          "409": {
+            "description": "Конфликт"
+          },
+          "422": {
+            "description": "Ошибка валидации"
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 12
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Добавить автора",
+        "operationId": "create_authors",
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorRead"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено"
+          },
+          "409": {
+            "description": "Конфликт"
+          },
+          "422": {
+            "description": "Ошибка валидации"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthorCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/authors/{id}": {
+      "get": {
+        "summary": "Найти автора",
+        "operationId": "get_authors",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorRead"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено"
+          },
+          "409": {
+            "description": "Конфликт"
+          },
+          "422": {
+            "description": "Ошибка валидации"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "summary": "Изменить автора",
+        "operationId": "edit_authors",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorRead"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено"
+          },
+          "409": {
+            "description": "Конфликт"
+          },
+          "422": {
+            "description": "Ошибка валидации"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthorUpdate"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Удалить автора",
+        "operationId": "remove_authors",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "Не найдено"
+          },
+          "409": {
+            "description": "Конфликт"
+          },
+          "422": {
+            "description": "Ошибка валидации"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/books": {
+      "get": {
+        "summary": "Список · books",
+        "operationId": "list_books",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Books"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено"
+          },
+          "409": {
+            "description": "Конфликт"
+          },
+          "422": {
+            "description": "Ошибка валидации"
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "genre",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "available_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "title",
+                "year",
+                "rating"
+              ],
+              "default": "title"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 12
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Добавить книгу",
+        "operationId": "create_books",
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookRead"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено"
+          },
+          "409": {
+            "description": "Конфликт"
+          },
+          "422": {
+            "description": "Ошибка валидации"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/books/{id}": {
+      "get": {
+        "summary": "Найти книгу",
+        "operationId": "get_books",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookRead"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено"
+          },
+          "409": {
+            "description": "Конфликт"
+          },
+          "422": {
+            "description": "Ошибка валидации"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "summary": "Изменить книгу",
+        "operationId": "edit_books",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookRead"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено"
+          },
+          "409": {
+            "description": "Конфликт"
+          },
+          "422": {
+            "description": "Ошибка валидации"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookUpdate"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Удалить книгу",
+        "operationId": "remove_books",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "Не найдено"
+          },
+          "409": {
+            "description": "Конфликт"
+          },
+          "422": {
+            "description": "Ошибка валидации"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/authors/{id}/books": {
+      "get": {
+        "summary": "Книги автора",
+        "operationId": "author_books",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Books"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Не найдено"
+          },
+          "409": {
+            "description": "Конфликт"
+          },
+          "422": {
+            "description": "Ошибка валидации"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 12
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Input": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "Input",
+        "type": "object"
+      },
+      "AuthorCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "examples": [
+              "Жюль Верн"
+            ],
+            "maxLength": 100,
+            "minLength": 2,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "AuthorCreate",
+        "type": "object"
+      },
+      "AuthorUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "examples": [
+              "Жюль Верн"
+            ],
+            "maxLength": 100,
+            "minLength": 2,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "AuthorUpdate",
+        "type": "object"
+      },
+      "AuthorRead": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "examples": [
+              "Жюль Верн"
+            ],
+            "maxLength": 100,
+            "minLength": 2,
+            "title": "Name",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "id"
+        ],
+        "title": "AuthorRead",
+        "type": "object"
+      },
+      "BookCreate": {
+        "additionalProperties": false,
+        "examples": [
+          {
+            "author": "Станислав Лем",
+            "copies": 2,
+            "edition_year": 2020,
+            "genre": "Фантастика",
+            "isbn": "9780000000123",
+            "rating": 4.7,
+            "title": "Солярис",
+            "year": 1961
+          }
+        ],
+        "properties": {
+          "title": {
+            "maxLength": 160,
+            "minLength": 2,
+            "title": "Title",
+            "type": "string"
+          },
+          "author": {
+            "maxLength": 100,
+            "minLength": 2,
+            "title": "Author",
+            "type": "string"
+          },
+          "genre": {
+            "maxLength": 50,
+            "minLength": 2,
+            "title": "Genre",
+            "type": "string"
+          },
+          "year": {
+            "maximum": 2026,
+            "minimum": 1,
+            "title": "Year",
+            "type": "integer"
+          },
+          "edition_year": {
+            "maximum": 2026,
+            "minimum": 1,
+            "title": "Edition Year",
+            "type": "integer"
+          },
+          "isbn": {
+            "pattern": "^([0-9]{10}|[0-9]{13})$",
+            "title": "Isbn",
+            "type": "string"
+          },
+          "copies": {
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Copies",
+            "type": "integer"
+          },
+          "rating": {
+            "maximum": 5,
+            "minimum": 0,
+            "title": "Rating",
+            "type": "number"
+          }
+        },
+        "required": [
+          "title",
+          "author",
+          "genre",
+          "year",
+          "edition_year",
+          "isbn",
+          "copies",
+          "rating"
+        ],
+        "title": "BookCreate",
+        "type": "object"
+      },
+      "BookUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "maxLength": 160,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Title"
+          },
+          "author": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Author"
+          },
+          "genre": {
+            "anyOf": [
+              {
+                "maxLength": 50,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Genre"
+          },
+          "year": {
+            "anyOf": [
+              {
+                "maximum": 2026,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Year"
+          },
+          "edition_year": {
+            "anyOf": [
+              {
+                "maximum": 2026,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Edition Year"
+          },
+          "isbn": {
+            "anyOf": [
+              {
+                "pattern": "^([0-9]{10}|[0-9]{13})$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Isbn"
+          },
+          "copies": {
+            "anyOf": [
+              {
+                "maximum": 500,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Copies"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "maximum": 5,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Rating"
+          }
+        },
+        "title": "BookUpdate",
+        "type": "object"
+      },
+      "BookRead": {
+        "additionalProperties": false,
+        "examples": [
+          {
+            "author": "Станислав Лем",
+            "copies": 2,
+            "edition_year": 2020,
+            "genre": "Фантастика",
+            "isbn": "9780000000123",
+            "rating": 4.7,
+            "title": "Солярис",
+            "year": 1961
+          }
+        ],
+        "properties": {
+          "title": {
+            "maxLength": 160,
+            "minLength": 2,
+            "title": "Title",
+            "type": "string"
+          },
+          "author": {
+            "maxLength": 100,
+            "minLength": 2,
+            "title": "Author",
+            "type": "string"
+          },
+          "genre": {
+            "maxLength": 50,
+            "minLength": 2,
+            "title": "Genre",
+            "type": "string"
+          },
+          "year": {
+            "maximum": 2026,
+            "minimum": 1,
+            "title": "Year",
+            "type": "integer"
+          },
+          "edition_year": {
+            "maximum": 2026,
+            "minimum": 1,
+            "title": "Edition Year",
+            "type": "integer"
+          },
+          "isbn": {
+            "pattern": "^([0-9]{10}|[0-9]{13})$",
+            "title": "Isbn",
+            "type": "string"
+          },
+          "copies": {
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Copies",
+            "type": "integer"
+          },
+          "rating": {
+            "maximum": 5,
+            "minimum": 0,
+            "title": "Rating",
+            "type": "number"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "available": {
+            "title": "Available",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "title",
+          "author",
+          "genre",
+          "year",
+          "edition_year",
+          "isbn",
+          "copies",
+          "rating",
+          "id",
+          "available"
+        ],
+        "title": "BookRead",
+        "type": "object"
+      },
+      "Page": {
+        "properties": {
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "size": {
+            "title": "Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total",
+          "page",
+          "size"
+        ],
+        "title": "Page",
+        "type": "object"
+      },
+      "Books": {
+        "properties": {
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "size": {
+            "title": "Size",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BookRead"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "total",
+          "page",
+          "size",
+          "items"
+        ],
+        "title": "Books",
+        "type": "object"
+      },
+      "Authors": {
+        "properties": {
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "size": {
+            "title": "Size",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AuthorRead"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "total",
+          "page",
+          "size",
+          "items"
+        ],
+        "title": "Authors",
+        "type": "object"
+      }
+    }
+  }
+}
