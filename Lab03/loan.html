@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Выдача книги · BookNest</title>
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/layout.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+<header><strong>BookNest</strong>
+<nav aria-label="Основное меню"><a href="index.html">Каталог</a><a href="book.html">Книга недели</a><a href="loan.html">Выдача</a></nav>
+</header>
+<main><h1>Выдача книги</h1>
+<form method="post">
+<fieldset><legend>Читатель</legend>
+<label for="reader">Имя</label><input id="reader" name="reader" required maxlength="80" autocomplete="name">
+<label for="email">Электронная почта</label><input type="email" id="email" name="email" required autocomplete="email">
+<label for="card">Билет (6 цифр)</label><input id="card" name="card" required pattern="[0-9]{6}">
+</fieldset>
+<fieldset><legend>Условия выдачи</legend>
+<label for="book">Книга</label><select id="book" name="book"><option>Двадцать тысяч лье под водой</option><option disabled>Солярис</option><option>Абай жолы</option><option>Белый Клык</option><option>Маленький принц</option><option disabled>Преступление и наказание</option></select>
+<label for="date">Дата получения</label><input id="date" name="date" type="date" required>
+<label for="days">Срок в днях</label><input id="days" name="days" type="number" min="1" max="30" required>
+<label for="note">Комментарий</label><textarea id="note" name="note" maxlength="300"></textarea></fieldset>
+<button>Оформить</button></form>
+</main>
+<footer>BookNest · Университетский книжный клуб</footer>
+</body></html>

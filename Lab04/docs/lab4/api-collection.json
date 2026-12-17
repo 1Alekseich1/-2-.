@@ -1,0 +1,29 @@
+{
+  "info": {
+    "name": "Open Library",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET https://openlibrary.org/search.json?q=Verne&limit=20&page=1",
+      "request": {
+        "method": "GET",
+        "url": "https://openlibrary.org/search.json?q=Verne&limit=20&page=1"
+      }
+    },
+    {
+      "name": "GET https://openlibrary.org/works/OL45804W.json",
+      "request": {
+        "method": "GET",
+        "url": "https://openlibrary.org/works/OL45804W.json"
+      }
+    },
+    {
+      "name": "GET https://openlibrary.org/authors/OL23919A.json",
+      "request": {
+        "method": "GET",
+        "url": "https://openlibrary.org/authors/OL23919A.json"
+      }
+    }
+  ]
+}

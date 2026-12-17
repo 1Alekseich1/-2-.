@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог книг · BookNest</title>
+</head>
+<body>
+<header><strong>BookNest</strong>
+<nav aria-label="Основное меню"><a href="index.html">Каталог</a><a href="book.html">Книга недели</a><a href="loan.html">Выдача</a></nav>
+</header>
+<main><h1>Каталог книг</h1>
+<div class="layout">
+<aside><h2>Подбор книги</h2>
+<form id="filters">
+<label for="q">Название или автор</label><input id="q" name="q" type="search" maxlength="90">
+<label for="genre">Жанр</label><select id="genre" name="genre"><option value="">Все жанры</option><option>Приключения</option><option>Фантастика</option><option>История</option><option>Проза</option><option>Сказка</option><option>Роман</option></select>
+<label for="sort">Сортировка</label><select id="sort" name="sort"><option value="title">По названию</option><option value="year">Сначала новые</option><option value="rating">По рейтингу</option></select>
+<label for="available"><input id="available" name="available" type="checkbox"> Только доступные</label>
+<button>Найти</button><button type="reset">Сбросить</button>
+</form></aside>
+<section><h2 id="count" aria-live="polite">Книги клуба · 6</h2>
+<div class="grid" id="list">
+<article><img src="cover0.svg" width="180" height="240" alt="Обложка книги «Двадцать тысяч лье под водой»">
+<h3>Двадцать тысяч лье под водой</h3><p>Жюль Верн · 1870</p><p>Приключения · В наличии</p>
+<a class="action" href="book.html">Подробнее</a></article>
+<article><img src="cover1.svg" width="180" height="240" alt="Обложка книги «Солярис»">
+<h3>Солярис</h3><p>Станислав Лем · 1961</p><p>Фантастика · Выдана</p>
+<a class="action" href="loan.html#book">К форме выдачи</a></article>
+<article><img src="cover2.svg" width="180" height="240" alt="Обложка книги «Абай жолы»">
+<h3>Абай жолы</h3><p>Мухтар Ауэзов · 1942</p><p>История · В наличии</p>
+<a class="action" href="loan.html#book">К форме выдачи</a></article>
+<article><img src="cover3.svg" width="180" height="240" alt="Обложка книги «Белый Клык»">
+<h3>Белый Клык</h3><p>Джек Лондон · 1906</p><p>Проза · В наличии</p>
+<a class="action" href="loan.html#book">К форме выдачи</a></article>
+<article><img src="cover4.svg" width="180" height="240" alt="Обложка книги «Маленький принц»">
+<h3>Маленький принц</h3><p>Антуан де Сент-Экзюпери · 1943</p><p>Сказка · В наличии</p>
+<a class="action" href="loan.html#book">К форме выдачи</a></article>
+<article><img src="cover5.svg" width="180" height="240" alt="Обложка книги «Преступление и наказание»">
+<h3>Преступление и наказание</h3><p>Фёдор Достоевский · 1866</p><p>Роман · Выдана</p>
+<a class="action" href="loan.html#book">К форме выдачи</a></article>
+</div></section></div>
+</main>
+<footer>BookNest · Университетский книжный клуб</footer>
+</body></html>

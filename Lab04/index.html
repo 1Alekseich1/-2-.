@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог книг · BookNest</title>
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/layout.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+<header><strong>BookNest</strong>
+<nav aria-label="Основное меню"><a href="index.html">Каталог</a><a href="book.html">Книга недели</a><a href="loan.html">Выдача</a><a href="#wish">Мой список (<span id="total">0</span>)</a></nav>
+</header>
+<main><h1>Каталог книг</h1>
+<div class="layout">
+<aside><h2>Подбор книги</h2>
+<form id="filters">
+<label for="q">Название или автор</label><input id="q" name="q" type="search" maxlength="90">
+<label for="genre">Жанр</label><select id="genre" name="genre"><option value="">Все жанры</option><option>Fantasy</option><option>History</option><option>Adventure</option></select>
+<label for="sort">Сортировка</label><select id="sort" name="sort"><option value="title">По названию</option><option value="year">Сначала новые</option><option value="rating">По рейтингу</option></select>
+<label for="available"><input id="available" name="available" type="checkbox"> Только открытый доступ</label>
+<button>Найти</button><button type="reset">Сбросить</button>
+</form></aside>
+<section><h2 id="count" aria-live="polite">Книги клуба · 6</h2>
+<div class="grid" id="list">
+</div><nav aria-label="Страницы" id="pager"><button id="prev">Назад</button><span id="page"></span><button id="next">Далее</button></nav></section></div>
+<section><h2>Мой список</h2><div id="wish" class="grid"></div></section>
+</main><script type="module" src="main.js"></script>
+<footer>BookNest · Университетский книжный клуб</footer>
+</body></html>
