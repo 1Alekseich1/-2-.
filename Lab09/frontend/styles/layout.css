@@ -1,0 +1,10 @@
+body,.shell{min-height:100vh;display:flex;flex-direction:column}
+header,main,footer{width:100%;max-width:var(--max);margin-inline:auto;padding:var(--pad)}
+header,nav,.bar{display:flex;align-items:center;gap:var(--md);flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:var(--edge)}
+footer{border-top:var(--edge)}
+main{flex:1;display:grid;align-content:start;gap:var(--lg)}
+.layout,section,.grid{display:grid;gap:var(--md);align-content:start}
+.layout{align-items:start}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--card)),1fr))}
+@media(min-width:68rem){.layout{grid-template-columns:minmax(0,15rem) 1fr}}
